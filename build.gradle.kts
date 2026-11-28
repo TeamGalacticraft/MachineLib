@@ -344,7 +344,7 @@ publishing {
     }
 
     repositories {
-        maven("https://maven.pkg.github.com/TeamGalacticraft/MachineLib") {
+        maven("https://maven.pkg.github.com/teamgalacticraft/MachineLib") {
             credentials {
                 username = providers.gradleProperty("gpr.user").getOrNull() ?: System.getenv("GITHUB_ACTOR")
                 password = providers.gradleProperty("gpr.key").getOrNull() ?: System.getenv("GITHUB_TOKEN")

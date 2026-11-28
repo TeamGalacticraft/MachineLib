@@ -8,7 +8,7 @@ pluginManagement {
                 includeGroup("fabric-loom")
             }
         }
-        maven("https://maven.pkg.github.com/TeamGalacticraft/Mojarn") {
+        maven("https://maven.pkg.github.com/teamgalacticraft/Mojarn") {
             content {
                 includeGroup("dev.galacticraft")
                 includeGroup("dev.galacticraft.mojarn")
