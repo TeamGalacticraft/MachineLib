@@ -309,7 +309,7 @@ spotless {
 
 publishing {
     publications {
-        register("mavenJava", MavenPublication::class) {
+        register<MavenPublication>("gpr") {
             groupId = group.toString()
             artifactId = modName
             version = project.version.toString()
@@ -344,14 +344,10 @@ publishing {
     }
 
     repositories {
-        if (System.getenv().containsKey("NEXUS_REPOSITORY_URL")) {
-            maven(System.getenv("NEXUS_REPOSITORY_URL")!!) {
-                isAllowInsecureProtocol = true
-
-                credentials {
-                    username = System.getenv("NEXUS_USER")
-                    password = System.getenv("NEXUS_PASSWORD")
-                }
+        maven("https://maven.pkg.github.com/TeamGalacticraft/MachineLib") {
+            credentials {
+                username = providers.gradleProperty("gpr.user").getOrNull() ?: System.getenv("GITHUB_ACTOR")
+                password = providers.gradleProperty("gpr.key").getOrNull() ?: System.getenv("GITHUB_TOKEN")
             }
         }
     }
