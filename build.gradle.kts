@@ -52,7 +52,7 @@ plugins {
     `maven-publish`
     id("fabric-loom") version("1.10-SNAPSHOT")
     id("com.diffplug.spotless") version("7.0.3")
-    id("org.ajoberstar.grgit") version("5.3.0")
+    id("org.ajoberstar.grgit") version("5.3.3")
     id("dev.galacticraft.mojarn") version("0.6.0+18")
 }
 
@@ -309,7 +309,7 @@ spotless {
 
 publishing {
     publications {
-        register("mavenJava", MavenPublication::class) {
+        register<MavenPublication>("gpr") {
             groupId = group.toString()
             artifactId = modName
             version = project.version.toString()
@@ -344,14 +344,10 @@ publishing {
     }
 
     repositories {
-        if (System.getenv().containsKey("NEXUS_REPOSITORY_URL")) {
-            maven(System.getenv("NEXUS_REPOSITORY_URL")!!) {
-                isAllowInsecureProtocol = true
-
-                credentials {
-                    username = System.getenv("NEXUS_USER")
-                    password = System.getenv("NEXUS_PASSWORD")
-                }
+        maven("https://maven.pkg.github.com/teamgalacticraft/MachineLib") {
+            credentials {
+                username = providers.gradleProperty("gpr.user").getOrNull() ?: System.getenv("GITHUB_ACTOR")
+                password = providers.gradleProperty("gpr.key").getOrNull() ?: System.getenv("GITHUB_TOKEN")
             }
         }
     }
