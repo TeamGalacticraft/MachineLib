@@ -80,7 +80,7 @@ version = buildString {
 }
 println("$modName: $version")
 
-base.archivesName.set(modName)
+base.archivesName.set(modId)
 
 java {
     targetCompatibility = JavaVersion.VERSION_21
@@ -275,7 +275,7 @@ tasks.withType<Jar> {
             "Implementation-Version" to "${project.version}",
             "Implementation-Vendor" to "Team Galacticraft",
             "Implementation-Timestamp" to LocalDateTime.now().format(DateTimeFormatter.ISO_DATE_TIME),
-            "Maven-Artifact" to "${project.group}:${modName}:${project.version}",
+            "Maven-Artifact" to "${project.group}:${modId}:${project.version}",
             "Built-On-Java" to "${System.getProperty("java.vm.version")} (${System.getProperty("java.vm.vendor")})"
         )
     }
@@ -311,7 +311,7 @@ publishing {
     publications {
         register<MavenPublication>("gpr") {
             groupId = group.toString()
-            artifactId = modName
+            artifactId = modId
             version = project.version.toString()
 
             from(components["java"])
@@ -344,7 +344,7 @@ publishing {
     }
 
     repositories {
-        maven("https://maven.pkg.github.com/teamgalacticraft/MachineLib") {
+        maven("https://maven.pkg.github.com/teamgalacticraft/machinelib") {
             credentials {
                 username = providers.gradleProperty("gpr.user").getOrNull() ?: System.getenv("GITHUB_ACTOR")
                 password = providers.gradleProperty("gpr.key").getOrNull() ?: System.getenv("GITHUB_TOKEN")
