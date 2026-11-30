@@ -22,6 +22,8 @@
 
 package dev.galacticraft.machinelib.api.block;
 
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.galacticraft.machinelib.api.block.entity.BaseBlockEntity;
 import dev.galacticraft.machinelib.api.menu.SynchronizedMenu;
 import dev.galacticraft.machinelib.impl.block.entity.BaseBlockEntityTicker;
@@ -44,6 +46,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.function.BiFunction;
 
 /**
  * The base block for all machines.
@@ -72,6 +76,13 @@ public abstract class BaseBlock extends BaseEntityBlock {
     protected BaseBlock(Properties settings, @Nullable ResourceLocation interactStat) {
         super(settings);
         this.interactStat = interactStat;
+    }
+
+    protected static <B extends BaseBlock> MapCodec<B> baseBlockCodec(BiFunction<Properties, @Nullable ResourceLocation, B> blockFromSettingsAndInteractStat) {
+        return RecordCodecBuilder.mapCodec(instance -> instance.group(
+                propertiesCodec(),
+                ResourceLocation.CODEC.optionalFieldOf("interact_stat", null).forGetter(block -> block.interactStat)
+        ).apply(instance, blockFromSettingsAndInteractStat));
     }
 
     @Nullable

@@ -40,7 +40,7 @@ public class SimpleMachineBlock extends MachineBlock {
     private static final MapCodec<SimpleMachineBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             propertiesCodec(),
             ResourceKey.codec(Registries.BLOCK_ENTITY_TYPE).fieldOf("factory").forGetter(block -> block.key),
-            ResourceLocation.CODEC.optionalFieldOf("stat", null).forGetter(block -> block.interactStat)
+            ResourceLocation.CODEC.optionalFieldOf("interact_stat", null).forGetter(block -> block.interactStat)
     ).apply(instance, SimpleMachineBlock::new));
     private final ResourceKey<BlockEntityType<?>> key;
 
