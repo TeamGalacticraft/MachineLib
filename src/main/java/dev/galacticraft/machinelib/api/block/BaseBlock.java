@@ -52,7 +52,7 @@ public abstract class BaseBlock extends BaseEntityBlock {
     /**
      * The statistic for the number of interactions with this machine. Can be {@code null}.
      */
-    protected final @Nullable ResourceLocation interactionsStat;
+    protected final @Nullable ResourceLocation interactStat;
 
     /**
      * Creates a new machine block.
@@ -67,11 +67,11 @@ public abstract class BaseBlock extends BaseEntityBlock {
      * Creates a new machine block.
      *
      * @param settings The settings for the block.
-     * @param interactionsStat The statistic for the number of interactions with this machine.
+     * @param interactStat The statistic for the number of interactions with this machine.
      */
-    protected BaseBlock(Properties settings, @Nullable ResourceLocation interactionsStat) {
+    protected BaseBlock(Properties settings, @Nullable ResourceLocation interactStat) {
         super(settings);
-        this.interactionsStat = interactionsStat;
+        this.interactStat = interactStat;
     }
 
     @Nullable
@@ -88,8 +88,8 @@ public abstract class BaseBlock extends BaseEntityBlock {
         if (!level.isClientSide) {
             BlockEntity entity = level.getBlockEntity(pos);
             if (entity instanceof BaseBlockEntity be) {
-                if (interactionsStat != null) {
-                    player.awardStat(interactionsStat);
+                if (interactStat != null) {
+                    player.awardStat(interactStat);
                 }
 
                 player.openMenu(new ExtendedScreenHandlerFactory<>() {

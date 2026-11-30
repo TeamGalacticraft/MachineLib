@@ -111,10 +111,10 @@ public abstract class MachineBlock extends BaseBlock {
      * Creates a new machine block.
      *
      * @param settings The settings for the block.
-     * @param interactionsStat The statistic for the number of interactions with this machine.
+     * @param interactStat The statistic for the number of interactions with this machine.
      */
-    protected MachineBlock(Properties settings, @Nullable ResourceLocation interactionsStat) {
-        super(settings, interactionsStat);
+    protected MachineBlock(Properties settings, @Nullable ResourceLocation interactStat) {
+        super(settings, interactStat);
         this.registerDefaultState(this.getStateDefinition().any().setValue(ACTIVE, false));
     }
 
