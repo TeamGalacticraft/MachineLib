@@ -28,6 +28,7 @@ import dev.galacticraft.machinelib.api.block.entity.MachineBlockEntity;
 import dev.galacticraft.machinelib.testmod.block.entity.GeneratorBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -36,10 +37,10 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class GeneratorBlock extends MachineBlock {
-    private static final MapCodec<GeneratorBlock> CODEC = simpleCodec(GeneratorBlock::new);
+    private static final MapCodec<GeneratorBlock> CODEC = baseBlockCodec(GeneratorBlock::new);
 
-    public GeneratorBlock(Properties settings) {
-        super(settings);
+    public GeneratorBlock(Properties settings, @Nullable ResourceLocation interactStat) {
+        super(settings, interactStat);
     }
 
     @Override

@@ -22,12 +22,15 @@
 
 package dev.galacticraft.machinelib.api.block;
 
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.galacticraft.machinelib.api.block.entity.BaseBlockEntity;
 import dev.galacticraft.machinelib.api.menu.SynchronizedMenu;
 import dev.galacticraft.machinelib.impl.block.entity.BaseBlockEntityTicker;
 import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Inventory;
@@ -44,17 +47,42 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.function.BiFunction;
+
 /**
  * The base block for all machines.
  */
 public abstract class BaseBlock extends BaseEntityBlock {
     /**
+     * The statistic for the number of interactions with this machine. Can be {@code null}.
+     */
+    protected final @Nullable ResourceLocation interactStat;
+
+    /**
      * Creates a new machine block.
      *
      * @param settings The settings for the block.
      */
-    public BaseBlock(Properties settings) {
+    protected BaseBlock(Properties settings) {
+        this(settings, null);
+    }
+
+    /**
+     * Creates a new machine block.
+     *
+     * @param settings The settings for the block.
+     * @param interactStat The statistic for the number of interactions with this machine.
+     */
+    protected BaseBlock(Properties settings, @Nullable ResourceLocation interactStat) {
         super(settings);
+        this.interactStat = interactStat;
+    }
+
+    protected static <B extends BaseBlock> MapCodec<B> baseBlockCodec(BiFunction<Properties, @Nullable ResourceLocation, B> blockFromSettingsAndInteractStat) {
+        return RecordCodecBuilder.mapCodec(instance -> instance.group(
+                propertiesCodec(),
+                ResourceLocation.CODEC.optionalFieldOf("interact_stat", null).forGetter(block -> block.interactStat)
+        ).apply(instance, blockFromSettingsAndInteractStat));
     }
 
     @Nullable
@@ -71,6 +99,10 @@ public abstract class BaseBlock extends BaseEntityBlock {
         if (!level.isClientSide) {
             BlockEntity entity = level.getBlockEntity(pos);
             if (entity instanceof BaseBlockEntity be) {
+                if (interactStat != null) {
+                    player.awardStat(interactStat);
+                }
+
                 player.openMenu(new ExtendedScreenHandlerFactory<>() {
                     @Nullable
                     @Override
