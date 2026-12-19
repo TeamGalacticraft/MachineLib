@@ -59,7 +59,6 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
-import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
@@ -143,10 +142,11 @@ public abstract class MachineBlock extends BaseBlock {
                     if (security.hasUUID(Constant.Nbt.OWNER)) {
                         UUID ownerUuid = security.getUUID(Constant.Nbt.OWNER);
                         Optional<GameProfile> profile = SkullBlockEntity.fetchGameProfile(ownerUuid).getNow(Optional.empty());
-                        MutableComponent name = profile.isPresent() ? Component.literal(profile.get().getName()) : Component.translatable(Constant.TranslationKey.UNKNOWN);
+                        MutableComponent name = profile.map(gameProfile -> Component.literal(gameProfile.getName()))
+                                .orElseGet(() -> Component.translatable(Constant.TranslationKey.UNKNOWN));
                         MutableComponent owner = Component.translatable(Constant.TranslationKey.OWNER_TOOLTIP, name.setStyle(Constant.Text.LIGHT_PURPLE_STYLE)).setStyle(Constant.Text.GRAY_STYLE);
                         if (Screen.hasControlDown()) {
-                            owner.append(Component.literal(" (" + ownerUuid.toString() + ")").setStyle(Constant.Text.AQUA_STYLE));
+                            owner.append(Component.literal(" (" + ownerUuid + ")").setStyle(Constant.Text.AQUA_STYLE));
                         }
                         tooltip.add(owner);
                         tooltip.add(Component.translatable(Constant.TranslationKey.ACCESS_LEVEL, AccessLevel.fromString(security.getString(Constant.Nbt.ACCESS_LEVEL)).getName()).setStyle(Constant.Text.GREEN_STYLE));
@@ -177,12 +177,12 @@ public abstract class MachineBlock extends BaseBlock {
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
+    protected @NotNull BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(BlockStateProperties.HORIZONTAL_FACING, rotation.rotate(state.getValue(BlockStateProperties.HORIZONTAL_FACING)));
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    protected @NotNull BlockState mirror(BlockState state, Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(BlockStateProperties.HORIZONTAL_FACING)));
     }
 
@@ -214,11 +214,6 @@ public abstract class MachineBlock extends BaseBlock {
                 machine.getState().setPowered(level.hasNeighborSignal(pos));
             }
         }
-    }
-
-    @Override
-    public @NotNull RenderShape getRenderShape(BlockState state) {
-        return RenderShape.MODEL;
     }
 
     @Override
