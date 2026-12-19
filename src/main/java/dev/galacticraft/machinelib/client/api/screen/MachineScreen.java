@@ -240,9 +240,9 @@ public class MachineScreen<Machine extends MachineBlockEntity, Menu extends Mach
 
         BlockState blockState = this.menu.be.getBlockState();
         BakedModel bakedModel = this.minecraft.getModelManager().getBlockModelShaper().getBlockModel(blockState);
-        if (WrapperBakedModel.unwrap(bakedModel) instanceof MachineBakedModel model) {
+        if (WrapperBakedModel.unwrap(bakedModel) instanceof MachineBakedModel machineBakedModel) {
             this.previousState = blockState;
-            this.model = model;
+            this.model = machineBakedModel;
         }
     }
 
@@ -253,8 +253,8 @@ public class MachineScreen<Machine extends MachineBlockEntity, Menu extends Mach
         if (!blockState.equals(this.previousState)) {
             this.previousState = blockState;
             BakedModel bakedModel = this.minecraft.getModelManager().getBlockModelShaper().getBlockModel(blockState);
-            if (WrapperBakedModel.unwrap(bakedModel) instanceof MachineBakedModel model) {
-                this.model = model;
+            if (WrapperBakedModel.unwrap(bakedModel) instanceof MachineBakedModel machineBakedModel) {
+                this.model = machineBakedModel;
             }
         }
     }
