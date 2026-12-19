@@ -24,9 +24,9 @@ import java.nio.file.Files
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
-val runJei = project.getProperties().getOrDefault("jei", "false").toString().toBoolean()
-val runEmi = project.getProperties().getOrDefault("emi", "false").toString().toBoolean()
-val runRei = project.getProperties().getOrDefault("rei", !runJei && !runEmi).toString().toBoolean()
+val runJei = project.properties.getOrDefault("jei", "false").toString().toBoolean()
+val runEmi = project.properties.getOrDefault("emi", "false").toString().toBoolean()
+val runRei = project.properties.getOrDefault("rei", !runJei && !runEmi).toString().toBoolean()
 
 val modId = project.property("mod.id").toString()
 val modVersion = project.property("mod.version").toString()
