@@ -41,7 +41,7 @@ public abstract class ExposedSlotImpl<Resource, Variant extends TransferVariant<
     private final boolean insertion;
     private final boolean extraction;
 
-    public ExposedSlotImpl(@NotNull ResourceSlot<Resource> slot, @NotNull ResourceFlow flow) {
+    protected ExposedSlotImpl(@NotNull ResourceSlot<Resource> slot, @NotNull ResourceFlow flow) {
         this.slot = slot;
         this.insertion = slot.transferMode().externalInsertion() && flow == ResourceFlow.INPUT || flow == ResourceFlow.BOTH;
         this.extraction = slot.transferMode().externalExtraction() && flow == ResourceFlow.OUTPUT || flow == ResourceFlow.BOTH;

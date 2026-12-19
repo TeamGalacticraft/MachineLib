@@ -79,7 +79,7 @@ public abstract class SynchronizedMenu<BE extends BaseBlockEntity> extends Abstr
      * @param player The player who is interacting with this menu.
      * @param be The machine this menu is for.
      */
-    public SynchronizedMenu(MenuType<? extends SynchronizedMenu<BE>> type, int syncId, @NotNull Player player, @NotNull BE be) {
+    protected SynchronizedMenu(MenuType<? extends SynchronizedMenu<BE>> type, int syncId, @NotNull Player player, @NotNull BE be) {
         super(type, syncId);
         assert player instanceof ServerPlayer;
 

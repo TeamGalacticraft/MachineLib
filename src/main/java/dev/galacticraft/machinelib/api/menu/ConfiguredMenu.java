@@ -93,7 +93,7 @@ public abstract class ConfiguredMenu<Machine extends ConfiguredBlockEntity> exte
      * @param player The player who is interacting with this menu.
      * @param machine The machine this menu is for.
      */
-    public ConfiguredMenu(MenuType<? extends ConfiguredMenu<Machine>> type, int syncId, @NotNull Player player, @NotNull Machine machine) {
+    protected ConfiguredMenu(MenuType<? extends ConfiguredMenu<Machine>> type, int syncId, @NotNull Player player, @NotNull Machine machine) {
         super(type, syncId, player, machine);
 
         this.configuration = machine.getIOConfig();

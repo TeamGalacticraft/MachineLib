@@ -42,7 +42,7 @@ public abstract class ResourceStorageImpl<Resource, Slot extends ResourceSlot<Re
     private long modifications = 1;
     private @Nullable BlockEntity parent;
 
-    public ResourceStorageImpl(@NotNull Slot @NotNull [] slots) {
+    protected ResourceStorageImpl(@NotNull Slot @NotNull [] slots) {
         super(slots);
         for (Slot slot : slots) {
             slot._setParent(this);
