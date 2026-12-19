@@ -120,7 +120,7 @@ public abstract class ConfiguredBlockEntity extends BaseBlockEntity implements R
     /**
      * Sets the redstone mode of this machine.
      *
-     * @param redstone the redstone level level to use.
+     * @param redstone the redstone level to use.
      * @see #getRedstoneMode()
      */
     @Contract(mutates = "this")

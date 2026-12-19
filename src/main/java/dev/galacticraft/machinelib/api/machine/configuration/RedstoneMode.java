@@ -74,7 +74,7 @@ public enum RedstoneMode implements StringRepresentable {
     }
 
     /**
-     * Deserializes an redstone level from NBT.
+     * Deserializes a redstone level from NBT.
      *
      * @param tag the NBT.
      * @return the redstone level.
