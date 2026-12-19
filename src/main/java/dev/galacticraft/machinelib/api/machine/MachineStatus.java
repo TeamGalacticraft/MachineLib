@@ -39,7 +39,7 @@ import org.jetbrains.annotations.Nullable;
  * @see MachineStatuses
  */
 public interface MachineStatus {
-    public static final StreamCodec<RegistryFriendlyByteBuf, @Nullable MachineStatus> STREAM_CODEC = StreamCodec.ofMember(MachineStatus::writePacket, MachineStatus::readPacket);
+    StreamCodec<RegistryFriendlyByteBuf, @Nullable MachineStatus> STREAM_CODEC = StreamCodec.ofMember(MachineStatus::writePacket, MachineStatus::readPacket);
 
     /**
      * Creates a new machine status.
