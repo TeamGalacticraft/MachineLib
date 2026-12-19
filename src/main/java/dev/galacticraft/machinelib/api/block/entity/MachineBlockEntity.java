@@ -261,9 +261,11 @@ public abstract class MachineBlockEntity extends ConfiguredBlockEntity implement
         super.saveAdditional(tag, lookup);
         tag.putBoolean(Constant.Nbt.DISABLE_DROPS, this.disableDrops);
 
+        //noinspection SizeReplaceableByIsEmpty
         if (this.itemStorage.size() > 0) {
             tag.put(Constant.Nbt.ITEM_STORAGE, this.itemStorage.createTag());
         }
+        //noinspection SizeReplaceableByIsEmpty
         if (this.fluidStorage.size() > 0) {
             tag.put(Constant.Nbt.FLUID_STORAGE, this.fluidStorage.createTag());
         }
