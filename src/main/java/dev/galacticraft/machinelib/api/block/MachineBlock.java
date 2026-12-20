@@ -48,14 +48,12 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item.TooltipContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
@@ -272,23 +270,6 @@ public abstract class MachineBlock extends BaseBlock {
         return builder.getParameter(LootContextParams.BLOCK_ENTITY) instanceof MachineBlockEntity machine
                 && machine.areDropsDisabled() ? Collections.emptyList()
                 : super.getDrops(state, builder);
-    }
-
-    @Override
-    public @NotNull ItemStack getCloneItemStack(LevelReader reader, BlockPos pos, BlockState state) {
-        ItemStack stack = super.getCloneItemStack(reader, pos, state);
-
-        // todo: add a separate item to copy/paste config data that also works in survival instead of this
-        BlockEntity blockEntity = reader.getBlockEntity(pos);
-        if (blockEntity instanceof MachineBlockEntity machine) {
-            CompoundTag config = new CompoundTag();
-            config.put(Constant.Nbt.CONFIGURATION, machine.getIOConfig().createTag());
-            config.put(Constant.Nbt.SECURITY, machine.getSecurity().createTag());
-            config.put(Constant.Nbt.REDSTONE_MODE, machine.getRedstoneMode().createTag());
-            BlockItem.setBlockEntityData(stack, blockEntity.getType(), config);
-        }
-
-        return stack;
     }
 
     @Nullable
