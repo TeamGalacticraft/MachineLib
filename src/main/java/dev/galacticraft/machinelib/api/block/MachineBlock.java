@@ -133,8 +133,11 @@ public abstract class MachineBlock extends BaseBlock {
             if (!data.isEmpty()) {
                 CompoundTag nbt = data.copyTag();
                 tooltip.add(Component.empty());
-                if (nbt.contains(Constant.Nbt.ENERGY, Tag.TAG_INT)) {
-                    tooltip.add(Component.translatable(Constant.TranslationKey.CURRENT_ENERGY, Component.literal(String.valueOf(nbt.getInt(Constant.Nbt.ENERGY))).setStyle(Constant.Text.BLUE_STYLE)).setStyle(Constant.Text.GOLD_STYLE));
+                if (nbt.contains(Constant.Nbt.ENERGY_STORAGE, Tag.TAG_COMPOUND)) {
+                    CompoundTag tag = nbt.getCompound(Constant.Nbt.ENERGY_STORAGE);
+                    long amount = tag.getLong(Constant.Nbt.AMOUNT);
+                    long capacity = tag.getLong(Constant.Nbt.CAPACITY);
+                    tooltip.add(DisplayUtil.createEnergyTooltip(amount, capacity));
                 }
 
                 if (nbt.contains(Constant.Nbt.SECURITY, Tag.TAG_COMPOUND)) {

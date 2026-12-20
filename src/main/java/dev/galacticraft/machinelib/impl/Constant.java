@@ -65,13 +65,14 @@ public interface Constant {
         String ACCESS_LEVEL = "AccessLevel";
         String SECURITY = "Security";
         String CONFIGURATION = "Configuration";
-        String ENERGY = "Energy";
         String REDSTONE_MODE = "RedstoneMode";
         String ENERGY_STORAGE = "EnergyStorage";
         String ITEM_STORAGE = "ItemStorage";
         String FLUID_STORAGE = "FluidStorage";
         String STATE = "State";
         String ACTIVE = "Active";
+        String AMOUNT = "Amount";
+        String CAPACITY = "Capacity";
     }
 
     interface ScreenTexture {

@@ -33,7 +33,7 @@ import dev.galacticraft.machinelib.impl.storage.MachineEnergyStorageImpl;
 import io.netty.buffer.ByteBuf;
 import net.fabricmc.fabric.api.transfer.v1.storage.StoragePreconditions;
 import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
-import net.minecraft.nbt.LongTag;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Contract;
@@ -48,7 +48,7 @@ import team.reborn.energy.api.EnergyStorage;
  * @see ExposedEnergyStorage
  * @see EnergyStorage
  */
-public interface MachineEnergyStorage extends EnergyStorage, Serializable<LongTag>, PacketSerializable<ByteBuf>, DeltaPacketSerializable<ByteBuf, long[]>, Modifiable {
+public interface MachineEnergyStorage extends EnergyStorage, Serializable<CompoundTag>, PacketSerializable<ByteBuf>, DeltaPacketSerializable<ByteBuf, long[]>, Modifiable {
 
     /**
      * {@return an energy storage with a capacity of zero}

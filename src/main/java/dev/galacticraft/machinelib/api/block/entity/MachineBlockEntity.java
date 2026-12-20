@@ -44,7 +44,6 @@ import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.LongTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.profiling.ProfilerFiller;
@@ -287,8 +286,8 @@ public abstract class MachineBlockEntity extends ConfiguredBlockEntity implement
             this.itemStorage.readTag(Objects.requireNonNull(tag.getList(Constant.Nbt.ITEM_STORAGE, Tag.TAG_COMPOUND)));
         if (tag.contains(Constant.Nbt.FLUID_STORAGE, Tag.TAG_LIST))
             this.fluidStorage.readTag(Objects.requireNonNull(tag.getList(Constant.Nbt.FLUID_STORAGE, Tag.TAG_COMPOUND)));
-        if (tag.contains(Constant.Nbt.ENERGY_STORAGE, Tag.TAG_LONG))
-            this.energyStorage.readTag((LongTag) tag.get(Constant.Nbt.ENERGY_STORAGE));
+        if (tag.contains(Constant.Nbt.ENERGY_STORAGE, Tag.TAG_COMPOUND))
+            this.energyStorage.readTag(tag.getCompound(Constant.Nbt.ENERGY_STORAGE));
 
         this.disableDrops = tag.getBoolean(Constant.Nbt.DISABLE_DROPS);
 

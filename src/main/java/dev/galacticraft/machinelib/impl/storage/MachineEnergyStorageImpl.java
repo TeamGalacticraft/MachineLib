@@ -25,10 +25,11 @@ package dev.galacticraft.machinelib.impl.storage;
 import dev.galacticraft.machinelib.api.compat.transfer.ExposedEnergyStorage;
 import dev.galacticraft.machinelib.api.storage.MachineEnergyStorage;
 import dev.galacticraft.machinelib.api.transfer.ResourceFlow;
+import dev.galacticraft.machinelib.impl.Constant;
 import io.netty.buffer.ByteBuf;
 import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
 import net.fabricmc.fabric.api.transfer.v1.transaction.base.SnapshotParticipant;
-import net.minecraft.nbt.LongTag;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
@@ -210,13 +211,16 @@ public final class MachineEnergyStorageImpl extends SnapshotParticipant<Long> im
     }
 
     @Override
-    public @NotNull LongTag createTag() {
-        return LongTag.valueOf(this.amount);
+    public @NotNull CompoundTag createTag() {
+        CompoundTag tag = new CompoundTag();
+        tag.putLong(Constant.Nbt.AMOUNT, this.amount);
+        tag.putLong(Constant.Nbt.CAPACITY, this.capacity);
+        return tag;
     }
 
     @Override
-    public void readTag(@NotNull LongTag tag) {
-        this.amount = tag.getAsLong();
+    public void readTag(@NotNull CompoundTag tag) {
+        this.amount = tag.getLong(Constant.Nbt.AMOUNT);
     }
 
     @Override

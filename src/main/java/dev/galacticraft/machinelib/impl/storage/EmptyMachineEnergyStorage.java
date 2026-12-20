@@ -24,9 +24,10 @@ package dev.galacticraft.machinelib.impl.storage;
 
 import dev.galacticraft.machinelib.api.storage.MachineEnergyStorage;
 import dev.galacticraft.machinelib.api.transfer.ResourceFlow;
+import dev.galacticraft.machinelib.impl.Constant;
 import io.netty.buffer.ByteBuf;
 import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
-import net.minecraft.nbt.LongTag;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -148,12 +149,15 @@ public class EmptyMachineEnergyStorage implements MachineEnergyStorage {
     }
 
     @Override
-    public @NotNull LongTag createTag() {
-        return LongTag.valueOf(0);
+    public @NotNull CompoundTag createTag() {
+        CompoundTag tag = new CompoundTag();
+        tag.putLong(Constant.Nbt.AMOUNT, 0);
+        tag.putLong(Constant.Nbt.CAPACITY, 0);
+        return tag;
     }
 
     @Override
-    public void readTag(@NotNull LongTag tag) {
+    public void readTag(@NotNull CompoundTag tag) {
     }
 
     @Override
