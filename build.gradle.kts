@@ -305,6 +305,11 @@ spotless {
         removeUnusedImports()
         trimTrailingWhitespace()
     }
+
+    format("miscLicenses") {
+        target("src/**/*-info.java", "build.gradle.kts")
+        licenseHeader(processLicenseHeader(rootProject.file("LICENSE")), "/\\*\\*|///|@|(open )?module|package|import")
+    }
 }
 
 publishing {
