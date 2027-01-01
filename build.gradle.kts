@@ -66,10 +66,11 @@ version = buildString {
     if (env.containsKey("GITHUB_RUN_NUMBER")) {
         append(env["GITHUB_RUN_NUMBER"])
     } else {
-        val commitHash = providers.exec {
-            commandLine("git", "rev-parse", "--short=8", "HEAD")
-            isIgnoreExitValue = true
-        }.standardOutput.asText.get().trim()
+        val commitHash = runCatching {
+            providers.exec {
+                commandLine("git", "rev-parse", "--short=8", "HEAD")
+            }.standardOutput.asText.get().trim()
+        }.getOrDefault("")
 
         if (commitHash.isNotEmpty()) {
             val hasUnstagedChanges = providers.exec {
