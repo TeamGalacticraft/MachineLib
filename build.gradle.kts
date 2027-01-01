@@ -52,7 +52,6 @@ plugins {
     `maven-publish`
     id("fabric-loom") version("1.10-SNAPSHOT")
     id("com.diffplug.spotless") version("7.0.3")
-    id("org.ajoberstar.grgit") version("5.3.3")
     id("dev.galacticraft.mojarn") version("0.6.0+18")
 }
 
@@ -67,10 +66,20 @@ version = buildString {
     if (env.containsKey("GITHUB_RUN_NUMBER")) {
         append(env["GITHUB_RUN_NUMBER"])
     } else {
-        val grgit = extensions.findByType<org.ajoberstar.grgit.Grgit>()
-        if (grgit?.head() != null) {
-            append(grgit.head().id.substring(0, 8))
-            if (!grgit.status().isClean) {
+        val commitHash = runCatching {
+            providers.exec {
+                commandLine("git", "rev-parse", "--short=8", "HEAD")
+            }.standardOutput.asText.get().trim()
+        }.getOrDefault("")
+
+        if (commitHash.isNotEmpty()) {
+            val hasUnstagedChanges = providers.exec {
+                commandLine("git", "diff-index", "--quiet", "HEAD")
+                isIgnoreExitValue = true
+            }.result.get().exitValue != 0
+
+            append(commitHash)
+            if (hasUnstagedChanges) {
                 append("-dirty")
             }
         } else {
